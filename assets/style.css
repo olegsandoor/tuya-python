@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #f3f5f4;
+  background: #141615;
+  --line: #444946;
+  --muted: #bcc3bf;
+  --accent: #c3f4db;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: clamp(1.25rem, 6vw, 4rem) 1rem;
+}
+
+main {
+  max-width: 29rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #1b1e1c;
+}
+
+header, .row, .brightness {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+header, .brightness { justify-content: space-between; }
+header, .row { flex-wrap: wrap; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+header { margin-bottom: 1rem; }
+
+.connection {
+  padding: .2rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.connection[data-state="ready"] { color: var(--accent); }
+.key, .controls { margin-top: 1rem; }
+
+button, input { font: inherit; }
+
+button, input[type="password"] {
+  min-height: 2.75rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: inherit;
+  background: #242824;
+}
+
+button { cursor: pointer; }
+button:not(:disabled):hover { border-color: var(--muted); }
+button.primary { background: var(--accent); color: #18251e; }
+:disabled { cursor: default; opacity: .48; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+input[type="password"], input[type="range"] { width: 100%; }
+input[type="password"] { margin: .35rem 0 .65rem; }
+input[type="range"] { min-height: 2rem; margin: .2rem 0 .6rem; accent-color: var(--accent); }
+
+.controls { padding-top: 1rem; border-top: 1px solid var(--line); }
+.power { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); gap: .65rem; }
+.brightness { margin-top: .9rem; }
+output { color: var(--accent); font-variant-numeric: tabular-nums; }
+.hint { margin: .6rem 0 0; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.hint:empty { display: none; }
+.error { color: #ffc2b3; }

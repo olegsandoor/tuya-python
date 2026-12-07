@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Лампа Tuya · Тест Python</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Лампа Tuya · тест Python</h1>
+      <span id="connection-status" class="connection" role="status">ASUS не подключён</span>
+    </header>
+
+    <noscript><p>Для управления нужен JavaScript.</p></noscript>
+    <div class="row">
+      <button id="connect-usb" type="button" disabled>Подключить ASUS</button>
+      <button id="disconnect-usb" type="button" hidden>Отключить ASUS</button>
+    </div>
+
+    <div class="key">
+      <label for="key">Ключ лампы</label>
+      <input id="key" type="password" placeholder="local_key" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="key-status" disabled>
+      <div class="row">
+        <button id="prepare" type="button" disabled>Разблокировать</button>
+        <button id="forget" type="button" disabled>Забыть ключ</button>
+      </div>
+      <p id="key-status" class="hint" role="status"></p>
+    </div>
+
+    <div class="controls" role="group" aria-label="Управление лампой">
+      <div class="power" role="group" aria-label="Питание">
+        <button id="on" class="primary" type="button" data-command="on" disabled>Включить</button>
+        <button id="off" type="button" data-command="off" disabled>Выключить</button>
+      </div>
+      <div class="brightness">
+        <label for="brightness">Яркость</label>
+        <output id="brightness-value" for="brightness" aria-hidden="true">50%</output>
+      </div>
+      <input id="brightness" type="range" min="1" max="100" step="1" value="50" disabled>
+    </div>
+    <p id="status" class="hint" role="status">Подключите адаптер ASUS.</p>
+    <p id="lamp-status" class="hint" role="status"></p>
+  </main>
+</body>
+</html>
